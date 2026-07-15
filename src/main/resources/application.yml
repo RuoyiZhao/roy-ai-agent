@@ -10,7 +10,7 @@ server:
     context-path: /api
 
 
-  # springdoc-openapi ??????
+  # springdoc-openapi 接口文档配置
 springdoc:
   swagger-ui:
     path: /swagger-ui.html
