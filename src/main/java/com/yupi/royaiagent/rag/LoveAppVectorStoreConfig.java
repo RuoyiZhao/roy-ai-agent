@@ -29,7 +29,7 @@ public class LoveAppVectorStoreConfig {
         List<Document> documentList = loveAppDocumentLoader.loadMarkdowns();
         // 自动补充关键词元信息
         List<Document> enrichedDocuments = myKeywordEnricher.enrichDocument(documentList);
-        simpleVectorStore.add(enrichedDocuments);
+        //simpleVectorStore.add(enrichedDocuments);
         return simpleVectorStore;
     }
 }

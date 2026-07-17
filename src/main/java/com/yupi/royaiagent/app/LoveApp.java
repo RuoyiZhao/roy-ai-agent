@@ -72,10 +72,11 @@ public class LoveApp {
             
             1. 使用 WebSearchTool 搜索相关地点信息
             2. 从搜索结果中选择最相关的 1-2 个网页链接
-            3. 使用 ImageExtractTool 从网页中提取图片 URL（最多5张）
-            4. 使用 ResourceDownloadTool 下载图片（最多3张，避免过多）
-            5. 使用 PDFGenerationTool 生成 PDF 文件
-            5. 基于获取的信息生成约会推荐
+            3. 使用 WebScrapingTool 提取网页正文内容和正文html给 ImageExtractTool调用
+            4. 使用 ImageExtractTool 从正文html中提取图片以及相关信息供LLM思考选择哪些图片（最多3张）
+            5. 使用 ResourceDownloadTool 下载图片（最多3张，避免过多）
+            6. 使用 PDFGenerationTool 生成 PDF 文件
+            7. 基于获取的信息生成约会推荐
             
             【重要规则】
             - 不要跳过步骤，必须按顺序调用工具
@@ -222,11 +223,11 @@ public class LoveApp {
                 // 应用 RAG 检索增强服务 （ 基于 PgVector 向量存储）
                 .advisors(new QuestionAnswerAdvisor(pgVectorVectorStore))
                 // 应用自定义的 RAG 检索增强服务 （文档查询 + 上下文增强器 ）
-                .advisors(
-                        LoveAppRagCustomAdvisorFactory.createLoveAppRagCustomAdvisor(
-                                loveAppVectorStore,  "单身"
-                        )
-                )
+//                .advisors(
+//                        LoveAppRagCustomAdvisorFactory.createLoveAppRagCustomAdvisor(
+//                                loveAppVectorStore,  "单身"
+//                        )
+//                )
                 .call()
                 .chatResponse();
         String content = chatResponse.getResult().getOutput().getText();

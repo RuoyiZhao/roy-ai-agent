@@ -4,6 +4,9 @@ import lombok.Data;
 
 import java.io.Serializable;
 
+/**
+ * 网页内容对象
+ */
 @Data
 public class WebPageContent implements Serializable {
 

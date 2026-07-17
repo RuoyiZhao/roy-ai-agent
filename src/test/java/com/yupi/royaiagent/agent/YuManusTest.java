@@ -14,7 +14,7 @@ public class YuManusTest {
     @Test
     public void run() {
         String userPrompt = """
-                我的另一半住在成都青城山附近，请帮我找到1个附近3公里之内的景点，
+                我的另一半住在北京三里屯附近，请帮我找到1个附近3公里之内的景点，
                 并结合1张景点图片，给出一份简单的约会计划，
                 并以 PDF 格式输出 """;
 

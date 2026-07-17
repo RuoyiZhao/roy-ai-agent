@@ -1,5 +1,6 @@
 package com.yupi.royaiagent.tools;
 
+import com.yupi.royaiagent.tools.model.ImageInfo;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -13,7 +14,7 @@ class ImageExtractToolTest {
 
         ImageExtractTool imageExtractTool = new ImageExtractTool();
         String url = "https://www.codefather.cn";
-        List<String> imageUrlList = imageExtractTool.extractImages(url);
+        List<ImageInfo> imageUrlList = imageExtractTool.extractImages(url);
         assertNotNull(imageUrlList);
     }
 }

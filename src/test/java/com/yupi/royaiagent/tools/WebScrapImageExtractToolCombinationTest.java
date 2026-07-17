@@ -1,5 +1,6 @@
 package com.yupi.royaiagent.tools;
 
+import com.yupi.royaiagent.tools.model.ImageInfo;
 import com.yupi.royaiagent.tools.model.WebPageContent;
 import org.junit.jupiter.api.Test;
 
@@ -12,11 +13,11 @@ public class WebScrapImageExtractToolCombinationTest {
     @Test
     void testWebScrapImageExtractToolCombination(){
         WebScrapingTool webScrapingTool = new WebScrapingTool();
-        String url = "https://zhidao.baidu.com/question/1937868908632793107.html";
+        String url = "https://jp.trip.com/guide/info/%E9%9D%92%E5%9F%8E%E5%B1%B1.html";
         WebPageContent webPageContent = webScrapingTool.scrapeWebPage(url);
 
         ImageExtractTool imageExtractTool = new ImageExtractTool();
-        List<String> imageUrlList = imageExtractTool.extractImages(webPageContent.getArticleHtml());
+        List<ImageInfo> imageUrlList = imageExtractTool.extractImages(webPageContent.getArticleHtml());
         assertNotNull(imageUrlList);
     }
 }

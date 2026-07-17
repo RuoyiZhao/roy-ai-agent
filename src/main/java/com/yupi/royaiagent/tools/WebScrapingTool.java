@@ -11,7 +11,7 @@ import org.springframework.ai.tool.annotation.ToolParam;
 import java.io.IOException;
 
 /**
- * 网页抓取工具
+ * 网页抓取工具 （只抓取正文内容）
  */
 public class WebScrapingTool {
 

@@ -1,5 +1,6 @@
 package com.yupi.royaiagent.tools;
 import cn.hutool.http.HttpUtil;
+import com.yupi.royaiagent.tools.model.ImageInfo;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
@@ -10,54 +11,52 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * 图片抓取工具
+ */
 public class ImageExtractTool {
 
-    @Tool(description = "Extract high-quality image URLs from HTML content")
-    public List<String> extractImages(
+    @Tool(description = "Extract high-quality image information from article HTML content")
+    public List<ImageInfo> extractImages(
             @ToolParam(description = "Article HTML") String articleHtml) {
 
-        List<String> images = new ArrayList<>();
+        List<ImageInfo> result = new ArrayList<>();
 
-        try {
+        Document doc = Jsoup.parse(articleHtml);
 
-            Document doc = Jsoup.parse(articleHtml);
+        for (Element img : doc.select("img")) {
 
-            for (Element img : doc.select("img")) {
+            String url = getImageUrl(img);
 
-                String imageUrl = getImageUrl(img);
-
-                if (imageUrl.isBlank()) {
-                    continue;
-                }
-
-                String lower = imageUrl.toLowerCase();
-
-                if (lower.contains("logo")
-                        || lower.contains("icon")
-                        || lower.contains("avatar")
-                        || lower.contains("banner")
-                        || lower.contains("ads")
-                        || lower.contains("qrcode")) {
-                    continue;
-                }
-
-                images.add(imageUrl);
-
-                if (images.size() >= 5) {
-                    break;
-                }
-
+            if (url.isBlank()) {
+                continue;
             }
 
-        } catch (Exception e) {
+            ImageInfo info = new ImageInfo();
 
-            return List.of(
-                    "Error : " + e.getMessage()
-            );
+            info.setUrl(url);
+
+            info.setAlt(img.attr("alt"));
+
+            info.setTitle(img.attr("title"));
+
+            // 图片父节点正文
+            String nearby = img.parent().text();
+
+            if (nearby.length() > 50) {
+                nearby = nearby.substring(0, 50);
+            }
+
+            info.setNearbyText(nearby);
+
+            result.add(info);
+
+            if (result.size() >= 5) {
+                break;
+            }
 
         }
-
-        return images;
+        return result;
     }
 
     private String getImageUrl(Element img) {

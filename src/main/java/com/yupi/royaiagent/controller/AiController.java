@@ -38,7 +38,7 @@ public class AiController {
      * @return
      */
     @GetMapping("love_app/chat/sync")
-    public String doChatWithLoveappSync(String message, String chatId) {
+    public String doChatWithLoveAppSync(String message, String chatId) {
 
         return loveApp.doChat(message, chatId);
     }
@@ -51,11 +51,17 @@ public class AiController {
      *
      */
     @GetMapping(value = "love_app/chat/sse", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-    public Flux<String> doChatWithLoveappSSE(String message, String chatId) {
+    public Flux<String> doChatWithLoveAppSSE(String message, String chatId) {
 
         return loveApp.doChatByStream(message, chatId);
     }
 
+    /**
+     * SSE 流式调用 AI恋爱大师应用
+     * @param message
+     * @param chatId
+     * @return
+     */
     @GetMapping("/love_app/chat/sse/emitter")
     public SseEmitter doChatWithLoveAppSseEmitter(String message, String chatId) {
         // 创建一个超时时间较长的 SseEmitter

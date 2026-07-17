@@ -40,7 +40,7 @@ public class WebSearchTool {
         Map<String, Object> paramMap = new HashMap<>();
         paramMap.put("q", query);
         paramMap.put("api_key", apiKey);
-        paramMap.put("engine", "baidu");
+        paramMap.put("engine", "google");
         try {
             String response = HttpUtil.get(SEARCH_API_URL, paramMap);
 
@@ -53,7 +53,7 @@ public class WebSearchTool {
             // 提取 organic_results 部分
             JSONArray organicResults = jsonObject.getJSONArray("organic_results");
             if (organicResults == null || organicResults.isEmpty()) {
-                return "Baidu search returned no results";
+                return "Google search returned no results";
             }
 //            List<Object> objects = organicResults.subList(0, 5);
 //            // 拼接搜索结果为字符串
