@@ -2,6 +2,7 @@ package com.yupi.royaiagent.tools;
 
 
 import com.yupi.royaiagent.service.WebResourceCache;
+import com.yupi.royaiagent.tools.model.ResourceContext;
 import org.springframework.ai.tool.ToolCallback;
 import org.springframework.ai.support.ToolCallbacks;
 import org.springframework.beans.factory.annotation.Value;
@@ -18,15 +19,15 @@ public class ToolRegistration {
     private String searchApiKey;
 
     @Bean
-    public ToolCallback[] allTools(WebResourceCache webResourceCache) {
+    public ToolCallback[] allTools(WebResourceCache webResourceCache, ResourceContext resourceContext) {
 
         FIleOperationTool fileOperationTool = new FIleOperationTool();
         WebSearchTool webSearchTool = new WebSearchTool(searchApiKey);
         WebScrapingTool webScrapingTool = new WebScrapingTool(webResourceCache);
         ImageExtractTool imageExtractTool = new ImageExtractTool(webResourceCache);
-        ResourceDownloadTool resourceDownloadTool = new ResourceDownloadTool();
+        ResourceDownloadTool resourceDownloadTool = new ResourceDownloadTool(resourceContext);
         TerminalOperationTool terminalOperationTool = new TerminalOperationTool();
-        PDFGenerationTool pdfGenerationTool = new PDFGenerationTool();
+        PDFGenerationTool pdfGenerationTool = new PDFGenerationTool(resourceContext);
         TerminateTool terminateTool = new TerminateTool();
 
         return ToolCallbacks.from(

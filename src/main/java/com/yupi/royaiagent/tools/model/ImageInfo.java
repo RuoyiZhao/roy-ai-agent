@@ -34,4 +34,9 @@ public class ImageInfo implements Serializable {
      */
     private String nearbyText;
 
+    /**
+     * 下载后的本地路径
+     */
+    private String localPath;
+
 }
