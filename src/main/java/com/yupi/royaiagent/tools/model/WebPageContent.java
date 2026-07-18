@@ -20,16 +20,21 @@ public class WebPageContent implements Serializable {
      */
     private String content;
 
+//    /**
+//     * 正文HTML（给Image Tool使用）
+//     */
+//    private String articleHtml;
+
     /**
-     * 正文HTML（给Image Tool使用）
+     * 用来提取 正文HTML 的 key
      */
-    private String articleHtml;
+    private String resourceId;
 
 
-    public WebPageContent(String title, String content, String articleHtml) {
+    public WebPageContent(String title, String content, String resourceId) {
         this.title = title;
         this.content = content;
-        this.articleHtml = articleHtml;
+        this.resourceId = resourceId;
     }
 
     private static final long serialVersionUID = 1L;

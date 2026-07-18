@@ -37,7 +37,7 @@ public abstract class BaseAgent {
 
     // 执行步骤控制
     private int currentStep = 0;
-    private int maxSteps = 15;
+    private int maxSteps = 10;
 
 
     // LLM 大模型 (需要自主维护会话记忆上下文）
