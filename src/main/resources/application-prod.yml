@@ -1,0 +1,36 @@
+# 可以编写生产环境的配置，会覆盖 application.yml 配置
+spring:
+  application:
+    name: roy-ai-agent
+  # application.yml
+  ai:
+    dashscope:
+      api-key: sk-02d2cd2c39be4d41a539261883400e52
+      chat:
+        options:
+          model: qwen-turbo
+    #          incremental-output: false
+    mcp:
+      client:
+        enabled: false
+        sse:
+          connections:
+            server1:
+              url: http://localhost:8127
+    #        stdio:
+    #          servers-configuration: classpath:mcp-servers.json
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        dimensions: 1536
+        distance-type: COSINE_DISTANCE
+        max-document-batch-size: 10000
+
+  datasource:
+    url: jdbc:postgresql://pgm-uf68e06694rqxu26yo.rwlb.rds.aliyuncs.com:5432/roy_ai_agent
+    username: my_user
+    password: Storyofus2140
+
+# searchAPI
+search-api:
+  api-key: p3J531V2rD5g7pYezdrb9eWt

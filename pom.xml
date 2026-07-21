@@ -213,6 +213,13 @@
             <scope>test</scope>
         </dependency>
 
+        <!-- 引入 playwright   -->
+        <dependency>
+            <groupId>com.microsoft.playwright</groupId>
+            <artifactId>playwright</artifactId>
+            <version>1.54.0</version>
+        </dependency>
+
 
         <dependency>
             <groupId>org.projectlombok</groupId>

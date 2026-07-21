@@ -63,7 +63,7 @@ public class ResourceDownloadTool {
                 //
                 // 生成文件名
                 //
-                String fileName = UUID.randomUUID() +".jpg";
+                String fileName = imageInfo.getTitle() +".jpg";
                 String filePath = fileDir +"/" +fileName;
 
                 HttpUtil.downloadFile(url, new File(filePath));

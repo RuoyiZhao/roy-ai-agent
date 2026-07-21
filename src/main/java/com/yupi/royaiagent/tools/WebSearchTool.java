@@ -32,10 +32,10 @@ public class WebSearchTool {
     public String searchWeb(
             @ToolParam(description = "Search query keyword") String query) {
 
-        System.out.println("🔥 Agent Query: " + query);   // ✅ 放这里
+        //System.out.println("🔥 Agent Query: " + query);   // ✅ 放这里
 
         // ✅ 打印 apiKey（核心！）
-        System.out.println("🔥 API KEY = " + apiKey);
+        //System.out.println("🔥 API KEY = " + apiKey);
 
         Map<String, Object> paramMap = new HashMap<>();
         paramMap.put("q", query);
